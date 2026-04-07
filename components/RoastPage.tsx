@@ -1,5 +1,5 @@
 "use client";
-
+import { useRoastStore } from '../store/useRoastStore';
 import { useState, useEffect } from "react";
 import { useAccount } from "wagmi";
 import { Wallet, ConnectWallet, WalletDropdown, WalletDropdownDisconnect } from "@coinbase/onchainkit/wallet";
@@ -8,6 +8,7 @@ import { fetchRoastStream } from "../lib/roast-client";
 import { BootSequence } from "./BootSequence";
 
 export default function RoastPage() {
+ 
   const [isMounted, setIsMounted] = useState(false);
   const [hasBooted, setHasBooted] = useState(false);
   const [address, setAddress] = useState("");
@@ -61,7 +62,17 @@ export default function RoastPage() {
 
   // 3. Main Application
   return (
-    <main style={{ backgroundColor: '#000', color: '#22c55e', minHeight: '100dvh', padding: '20px', fontFamily: 'monospace' }}>
+    <main
+  style={{
+    backgroundColor: '#000',
+    color: '#22c55e',
+    minHeight: '100dvh',
+    fontFamily: 'monospace',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center'
+  }}
+>
       <div style={{ position: 'absolute', top: '20px', right: '20px' }}>
         <Wallet>
           <ConnectWallet className="bg-black border border-green-500 text-green-500" />
@@ -72,12 +83,12 @@ export default function RoastPage() {
         </Wallet>
       </div>
 
-      <div style={{ maxWidth: '600px', margin: '100px auto' }}>
+      <div style={{ maxWidth: '600px', margin: '0px auto' }}>
         <h1 style={{ textAlign: 'center' }}>{">>"} WALLET_ROAST</h1>
         
         <input
           disabled={isRoasting}
-          style={{ width: '100%', background: '#000', border: '2px solid #22c55e', padding: '15px', color: '#22c55e', marginBottom: '20px' }}
+          style={{ width: '100%', background: '#000', border: '2px solid #22c55e', padding: '15px', color: '#22c55e', marginBottom: '20px', boxSizing: 'border-box' }}
           placeholder="PASTE_0x_ADDRESS"
           value={address}
           onChange={(e) => setAddress(e.target.value)}
